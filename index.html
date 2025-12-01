@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaceFrame - Client Portal</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/auth.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Auth Screens -->
+    <div id="auth-screen" class="screen active">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class='bx bx-camera'></i>
+                    </div>
+                    <h1>FaceFrame</h1>
+                </div>
+                <p class="auth-subtitle">Client Portal</p>
+            </div>
+
+            <!-- Phone Input -->
+            <div id="phone-auth" class="auth-step active">
+                <h2>Enter Your Phone</h2>
+                <p class="step-description">We'll send you a verification code</p>
+                
+                <div class="input-group">
+                    <div class="input-with-icon">
+                        <i class='bx bx-phone'></i>
+                        <input type="tel" id="phone-input" placeholder="+255 XXX XXX XXX" maxlength="13">
+                    </div>
+                </div>
+                
+                <button class="btn-primary" onclick="sendOTP()">
+                    <span>Continue</span>
+                    <i class='bx bx-arrow-right'></i>
+                </button>
+            </div>
+
+            <!-- OTP Verification -->
+            <div id="otp-auth" class="auth-step">
+                <h2>Enter OTP</h2>
+                <p class="step-description">Sent to <span id="phone-display"></span></p>
+                
+                <div class="otp-container">
+                    <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this)">
+                    <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this)">
+                    <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this)">
+                    <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this)">
+                    <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this)">
+                    <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this)">
+                </div>
+                
+                <div class="resend-otp">
+                    <p>Didn't receive code? <a href="#" onclick="resendOTP()">Resend</a></p>
+                </div>
+                
+                <button class="btn-primary" onclick="verifyOTP()">
+                    <span>Verify & Continue</span>
+                    <i class='bx bx-check'></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-app" class="screen">
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-container">
+                <button class="nav-item active" onclick="showScreen('home')">
+                    <i class='bx bx-home'></i>
+                    <span>Home</span>
+                </button>
+                <button class="nav-item" onclick="showScreen('files')">
+                    <i class='bx bx-photo-album'></i>
+                    <span>Photos</span>
+                </button>
+                <button class="nav-item" onclick="showScreen('messages')">
+                    <i class='bx bx-chat'></i>
+                    <span>Messages</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Home Screen -->
+        <div id="home-screen" class="app-screen active">
+            <div class="container">
+                <header class="app-header">
+                    <h1>Welcome Back!</h1>
+                    <p>Find and download your photos easily</p>
+                </header>
+
+                <!-- Scanner Section -->
+                <div class="scanner-card">
+                    <div class="scanner-icon">
+                        <i class='bx bx-face'></i>
+                    </div>
+                    <h3>Scan Your Face</h3>
+                    <p>Find all your photos from the event automatically using AI face recognition</p>
+                    <button class="btn-scanner" onclick="openCameraScanner()">
+                        <i class='bx bx-camera'></i>
+                        Start Face Scan
+                    </button>
+                </div>
+
+                <!-- Instructions -->
+                <div class="instructions-card">
+                    <h3>How It Works</h3>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Scan Your Face</h4>
+                                <p>Use your camera for AI-powered face recognition</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Preview Photos</h4>
+                                <p>View all photos you're in automatically</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Download & Share</h4>
+                                <p>Get high-quality photos instantly</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Photographers -->
+                <div class="photographers-section">
+                    <div class="section-header">
+                        <h3>Featured Photographers</h3>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    <div class="photographers-grid">
+                        <div class="photographer-card">
+                            <div class="photographer-avatar">
+                                <img src="https://i.pravatar.cc/150?img=1" alt="John Photography">
+                            </div>
+                            <div class="photographer-info">
+                                <h4>John Photography</h4>
+                                <div class="rating">
+                                    <i class='bx bxs-star'></i>
+                                    <span>4.9</span>
+                                </div>
+                                <div class="likes">
+                                    <i class='bx bx-heart'></i>
+                                    <span>1.2M likes</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="photographer-card">
+                            <div class="photographer-avatar">
+                                <img src="https://i.pravatar.cc/150?img=2" alt="Sarah Visuals">
+                            </div>
+                            <div class="photographer-info">
+                                <h4>Sarah Visuals</h4>
+                                <div class="rating">
+                                    <i class='bx bxs-star'></i>
+                                    <span>4.8</span>
+                                </div>
+                                <div class="likes">
+                                    <i class='bx bx-heart'></i>
+                                    <span>850K likes</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="photographer-card">
+                            <div class="photographer-avatar">
+                                <img src="https://i.pravatar.cc/150?img=3" alt="Mike Studios">
+                            </div>
+                            <div class="photographer-info">
+                                <h4>Mike Studios</h4>
+                                <div class="rating">
+                                    <i class='bx bxs-star'></i>
+                                    <span>4.7</span>
+                                </div>
+                                <div class="likes">
+                                    <i class='bx bx-heart'></i>
+                                    <span>450K likes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Files Screen -->
+        <div id="files-screen" class="app-screen">
+            <div class="container">
+                <header class="app-header">
+                    <h1>Your Photos</h1>
+                    <p>Photos found through face recognition</p>
+                </header>
+
+                <!-- Segment Control -->
+                <div class="segment-control">
+                    <button class="segment-btn active" onclick="switchSegment('all')">All</button>
+                    <button class="segment-btn" onclick="switchSegment('photos')">Photos</button>
+                    <button class="segment-btn" onclick="switchSegment('videos')">Videos</button>
+                </div>
+
+                <!-- Face Scanner -->
+                <div class="scanner-section">
+                    <div class="scanner-header">
+                        <h3>Face Recognition</h3>
+                        <button class="btn-scan-again" onclick="openCameraScanner()">
+                            <i class='bx bx-camera'></i>
+                            Scan Face
+                        </button>
+                    </div>
+                    
+                    <div class="scanner-progress">
+                        <div class="modern-scanner">
+                            <div class="scanner-visual">
+                                <div class="face-icon">
+                                    <i class='bx bx-face'></i>
+                                </div>
+                                <div class="scanning-animation">
+                                    <div class="scan-line"></div>
+                                </div>
+                            </div>
+                            <div class="scanner-status">
+                                <h4 id="scanner-status">Ready to Scan</h4>
+                                <p id="scanner-description">Click "Scan Face" to start camera</p>
+                                <div class="match-percentage">
+                                    <span id="match-percent">0%</span>
+                                    <span>Match</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="scanner-actions">
+                            <button class="btn-not-me" onclick="notMe()">
+                                <i class='bx bx-user-x'></i>
+                                Not My Photos
+                            </button>
+                            <button class="btn-contact" onclick="contactPhotographer()">
+                                <i class='bx bx-envelope'></i>
+                                Contact Photographer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Photos Grid -->
+                <div class="photos-grid" id="photos-grid">
+                    <!-- Photos will be loaded here dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages Screen -->
+        <div id="messages-screen" class="app-screen">
+            <div class="container">
+                <header class="app-header">
+                    <h1>Messages</h1>
+                    <p>Communicate with your photographer</p>
+                </header>
+
+                <!-- Photographer Info -->
+                <div class="photographer-contact-card">
+                    <div class="photographer-header">
+                        <div class="photographer-avatar-large">
+                            <img src="https://i.pravatar.cc/150?img=1" alt="John Photography">
+                        </div>
+                        <div class="photographer-details">
+                            <h3>John Photography</h3>
+                            <div class="contact-info">
+                                <div class="contact-item">
+                                    <i class='bx bx-phone'></i>
+                                    <span>+255 123 456 789</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class='bx bx-envelope'></i>
+                                    <span>john@photography.com</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class='bx bx-map'></i>
+                                    <span>Dar es Salaam, Tanzania</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Message Input -->
+                <div class="message-input-section">
+                    <div class="message-input-container">
+                        <input type="text" id="message-input" placeholder="Type your message...">
+                        <button class="btn-send" onclick="sendMessage()">
+                            <i class='bx bx-send'></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Messages List -->
+                <div class="messages-list" id="messages-list">
+                    <!-- Messages will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Camera Scanner Modal -->
+    <div id="camera-modal" class="modal">
+        <div class="modal-content camera-modal">
+            <div class="modal-header">
+                <h3>Face Scanner</h3>
+                <button class="close-modal" onclick="closeCamera()">
+                    <i class='bx bx-x'></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="camera-container">
+                    <div class="camera-view" id="camera-view">
+                        <video id="camera-video" autoplay playsinline></video>
+                        <canvas id="camera-canvas" style="display: none;"></canvas>
+                        <div class="face-overlay">
+                            <div class="face-guide"></div>
+                            <div class="scanning-effect"></div>
+                        </div>
+                    </div>
+                    <div class="camera-controls">
+                        <div class="camera-status">
+                            <h4 id="camera-status">Position your face in the frame</h4>
+                            <p id="camera-instruction">Make sure your face is well lit and centered</p>
+                            <div class="face-match">
+                                <span id="face-match-percent">0%</span>
+                                <span>Match</span>
+                            </div>
+                        </div>
+                        <div class="camera-buttons">
+                            <button class="btn-capture" onclick="captureFace()" id="capture-btn">
+                                <i class='bx bx-camera'></i>
+                                Capture Face
+                            </button>
+                            <button class="btn-cancel" onclick="closeCamera()">
+                                <i class='bx bx-x'></i>
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Download Photo</h3>
+                <button class="close-modal" onclick="closePaymentModal()">
+                    <i class='bx bx-x'></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="photo-preview">
+                    <img id="payment-photo" src="" alt="Selected Photo">
+                    <div class="watermark">FaceFrame</div>
+                </div>
+                <div class="payment-options">
+                    <h4>Select Payment Method</h4>
+                    <div class="payment-methods">
+                        <button class="payment-method active" onclick="selectPayment('mpesa')">
+                            <i class='bx bx-mobile-alt'></i>
+                            M-Pesa
+                        </button>
+                        <button class="payment-method" onclick="selectPayment('tigo')">
+                            <i class='bx bx-mobile-alt'></i>
+                            Tigo Pesa
+                        </button>
+                        <button class="payment-method" onclick="selectPayment('airtel')">
+                            <i class='bx bx-mobile-alt'></i>
+                            Airtel Money
+                        </button>
+                    </div>
+                    <div class="payment-form">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <input type="text" id="payer-name" placeholder="Enter your full name">
+                        </div>
+                        <div class="input-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="payer-phone" placeholder="+255 XXX XXX XXX">
+                        </div>
+                        <div class="price-display">
+                            <span class="price-label">Amount:</span>
+                            <span class="price-amount">TZS 2,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closePaymentModal()">Cancel</button>
+                <button class="btn-primary" onclick="processPayment()">
+                    <i class='bx bx-credit-card'></i>
+                    Pay Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/camera-scanner.js"></script>
+</body>
+</html>
